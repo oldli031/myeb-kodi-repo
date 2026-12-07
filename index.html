@@ -3,29 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MYEB — Kodi 22 原生 Emby 皮肤仓库</title>
+<title>MYEB — Kodi 22 原生 Emby 现代大屏影院皮肤</title>
 <style>
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:#0b0c10; color:#f2f5fa; display:flex; align-items:center; justify-content:center; min-height:100vh; }
-  .card { max-width:580px; margin:24px; padding:36px 32px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:22px; backdrop-filter:blur(20px); }
-  h1 { margin:0 0 8px; font-size:28px; }
-  p { color:#b8c4d8; line-height:1.7; }
-  .btn { display:inline-block; margin:16px 0; padding:14px 26px; background:#0a84ff; color:#fff; text-decoration:none; border-radius:999px; font-weight:600; }
-  .btn:hover { background:#2997ff; }
-  code { background:rgba(255,255,255,0.1); padding:2px 6px; border-radius:6px; font-size:13px; }
-  ol { color:#d2dceb; padding-left:20px; line-height:1.9; }
+  :root { --bg:#0a0c10; --card:rgba(255,255,255,0.05); --border:rgba(255,255,255,0.11); --text:#f3f6fb; --muted:#9fb0c7; --accent:#0a84ff; --accent2:#38a1ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:radial-gradient(ellipse at top,#141d2e 0%,var(--bg) 55%); color:var(--text); line-height:1.7; }
+  .wrap { max-width:1080px; margin:0 auto; padding:48px 22px 72px; }
+  .hero { text-align:center; padding:20px 0 34px; }
+  .badge { display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(10,132,255,0.16); border:1px solid rgba(10,132,255,0.38); color:#7cc0ff; font-size:13px; font-weight:600; margin-bottom:14px; }
+  h1 { margin:0 0 12px; font-size:clamp(30px,5vw,46px); letter-spacing:-0.02em; }
+  .sub { max-width:720px; margin:0 auto 26px; color:var(--muted); font-size:16px; }
+  .actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:28px; }
+  .btn { display:inline-block; padding:13px 26px; border-radius:999px; text-decoration:none; font-weight:600; font-size:15px; transition:transform .15s,background .15s; }
+  .btn-primary { background:var(--accent); color:#fff; box-shadow:0 8px 24px rgba(10,132,255,0.32); }
+  .btn-primary:hover { background:var(--accent2); transform:translateY(-1px); }
+  .btn-ghost { background:rgba(255,255,255,0.08); color:var(--text); border:1px solid var(--border); }
+  .btn-ghost:hover { background:rgba(255,255,255,0.14); }
+  .hero-shot { width:100%; border-radius:18px; border:1px solid var(--border); box-shadow:0 24px 64px rgba(0,0,0,0.65); display:block; }
+  .sec { margin-top:46px; }
+  .sec h2 { font-size:22px; margin:0 0 16px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; }
+  .card h3 { margin:0 0 8px; font-size:16px; }
+  .card p { margin:0; color:var(--muted); font-size:14px; }
+  .shot-card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+  .shot-card img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
+  .shot-cap { padding:12px 16px; font-size:13.5px; color:#d2dceb; }
+  .shot-cap b { color:#fff; }
+  code { background:rgba(255,255,255,0.1); padding:2px 7px; border-radius:6px; font-size:13px; color:#9bd0ff; word-break:break-all; }
+  ol { margin:8px 0 0; padding-left:20px; color:#d6e0ee; }
+  ol li { margin-bottom:10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:11px 14px; border-bottom:1px solid var(--border); }
+  th { color:#9bd0ff; font-weight:600; }
+  td { color:#d6e0ee; }
+  .foot { text-align:center; margin-top:52px; color:#6f8098; font-size:13px; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>MYEB for Kodi 22</h1>
-    <p>原生 Emby 现代大屏影院皮肤仓库（零第三方 Emby 插件依赖，内置 WebSocket 实时同步、无限下拉海报墙、自动简中字幕与影院级 OSD）。</p>
-    <a class="btn" href="repository.myeb-1.0.0.zip">repository.myeb-1.0.0.zip</a>
-    <ol>
-      <li>安装 <b>Kodi 22 (Piers)</b>，开启「设置 → 系统 → 插件 → 未知来源」；</li>
-      <li>下载 <code>repository.myeb-1.0.0.zip</code>（或在 Kodi「文件管理器 → 添加源」填入 <code>https://oldli031.github.io/myeb-kodi-repo/</code>），再进入「插件 → 从 ZIP 文件安装」选中它；</li>
-      <li>进入「从库安装 → MYEB Repository → 界面 → 皮肤 → MYEB」点击安装并切换；</li>
-      <li>按提示填入自己的 Emby 服务器地址与账号即可直接观影。</li>
-    </ol>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">Kodi 22 (Piers) · 原生 Emby · 零第三方插件</div>
+      <h1>MYEB 大屏影院皮肤</h1>
+      <p class="sub">专为客厅电视与 Emby 打造的高颜值现代影院客户端。内置独立 HTTPS Keep-Alive 网关、WebSocket 实时同步、302 网盘直链秒播、自动简中字幕与遥控器友好交互——只需安装 1 个 31 KB 仓库包，全部自动配齐。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="repository.myeb-1.0.0.zip">repository.myeb-1.0.0.zip</a>
+        <a class="btn btn-ghost" href="https://github.com/oldli031/myeb-kodi-repo" target="_blank" rel="noopener">GitHub 仓库与完整文档</a>
+      </div>
+      <img class="hero-shot" src="assets/screenshots/01_home.jpg" alt="MYEB 沉浸式影院首页">
+    </div>
+
+    <div class="sec">
+      <h2>核心亮点</h2>
+      <div class="grid-3">
+        <div class="card"><h3>零插件直连 Emby</h3><p>无需 EmbyCon / Emby for Kodi，自带常驻高速连接池与 WebSocket 实时同步，开屏秒出海报、看完即刻更新进度。</p></div>
+        <div class="card"><h3>网盘 302 极速秒播</h3><p>内置 302 直链预热与防风控策略，规避网盘 CDN 卡顿，起播更快更稳，支持多版本画质一键切换。</p></div>
+        <div class="card"><h3>影院级 OSD 与盲操</h3><p>按「上」智能跳过片头/章节或快进 10 分钟；追剧按「下」弹出贴底横排选集缩略图抽屉，遥控器盲操切集。</p></div>
+        <div class="card"><h3>自动优选简体中文字幕</h3><p>智能识别内置 PGS/ASS 与外挂字幕，自动优选并开启简体中文，远离繁英/英字误选烦恼。</p></div>
+        <div class="card"><h3>旗舰详情页与四评分</h3><p>支持接入 MDBList 展示烂番茄、爆米花、IMDb、Trakt 四大权威评分；剧集详情页下方自带横排选集墙。</p></div>
+        <div class="card"><h3>全自动部署与更新</h3><p>装完皮肤自动拉齐后台守护服务并部署遥控器键位，个人配置独立保存、在线一键升级不丢设置。</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>3 步极速安装（推荐方式一，连 U 盘都不用）</h2>
+      <div class="card">
+        <ol>
+          <li>在电视 / 盒子 / 电脑安装 <b>Kodi 22 (Piers)</b>，进入「设置 → 系统 → 插件」，开启 <b>未知来源</b>。</li>
+          <li><b>添加仓库源</b>：进入「设置 → 文件管理器 → 添加源」，路径填入 <code>https://oldli031.github.io/myeb-kodi-repo/</code>，名称填 <code>MYEB</code>（或直接下载上方 <code>repository.myeb-1.0.0.zip</code> 传到设备）。</li>
+          <li><b>一键安装皮肤</b>：进入「插件 → 从 ZIP 文件安装 → MYEB」点击 <code>repository.myeb-1.0.0.zip</code>；随后进入「从库安装 → <b>MYEB Repository</b> → 界面 → 皮肤 → <b>MYEB</b>」点击安装并切换。切换后按引导填入你的 Emby 服务器地址和账号即可观影。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>实机界面一览</h2>
+      <div class="grid-2">
+        <div class="shot-card"><img src="assets/screenshots/02_detail_series.jpg" alt="剧集旗舰详情页"><div class="shot-cap"><b>剧集旗舰详情页</b> · 下方直接列出全季分集缩略图与观看进度，支持多版本切换</div></div>
+        <div class="shot-card"><img src="assets/screenshots/03_detail_movie.jpg" alt="电影详情页与演职员表"><div class="shot-cap"><b>电影详情页与演职员表</b> · 4K/HDR10 元数据、权威四评分与圆角演职员肖像</div></div>
+        <div class="shot-card"><img src="assets/screenshots/04_explore.jpg" alt="探索与全库检索"><div class="shot-cap"><b>探索与全库检索</b> · 全库搜片、高分佳作 / 4K 超清 / 随机挑片专题与 20 类精选类型</div></div>
+        <div class="shot-card"><img src="assets/screenshots/05_library_wall.jpg" alt="无限下拉分类海报墙"><div class="shot-cap"><b>无限下拉分类海报墙</b> · 5000+ 片库丝滑翻页、即时筛选排序与高分角标</div></div>
+        <div class="shot-card"><img src="assets/screenshots/06_osd_subs.jpg" alt="影院级 OSD 与字幕切换"><div class="shot-cap"><b>影院级 OSD 与自动简中字幕</b> · 4K 杜比信息顶栏、一键切换外挂 ASS / 内置 PGS 字幕</div></div>
+        <div class="shot-card"><img src="assets/screenshots/07_osd_episodes.jpg" alt="播放中贴底选集抽屉"><div class="shot-cap"><b>播放中贴底选集抽屉</b> · 追剧播放时遥控器按「下」即刻呼出全集缩略图切集</div></div>
+        <div class="shot-card"><img src="assets/screenshots/08_settings.jpg" alt="MYEB 独立主题设置"><div class="shot-cap"><b>MYEB 主题设置中心</b> · 顶栏风格、首页自由编排、OSD 自动隐藏与 302 预热策略随心调</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>播放遥控器快捷操作</h2>
+      <div class="card" style="padding:8px 14px;">
+        <table>
+          <thead><tr><th>遥控器按键</th><th>播放中功能</th></tr></thead>
+          <tbody>
+            <tr><td><b>上方向键 ↑</b></td><td>智能跳转到下一有效章节（自动过滤假片尾章节；无章节则精准快进 <b>+10 分钟</b>，支持连按累加）</td></tr>
+            <tr><td><b>下方向键 ↓</b></td><td>剧集播放中呼出 <b>贴底横向选集抽屉</b>，直接切换本季任意一集</td></tr>
+            <tr><td><b>左 / 右方向键 ← →</b></td><td>快速后退 / 快进，配合精细进度条定位</td></tr>
+            <tr><td><b>确认键 OK / 菜单键</b></td><td>呼出影院级 OSD 控制栏（字幕、音轨、倍速、画质信息一键切换）</td></tr>
+            <tr><td><b>返回键 Back</b></td><td>收起弹窗/抽屉或退出播放，并自动将最新进度实时回传至 Emby</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="foot">MYEB Official Kodi 22 Repository · 零个人凭据打包 · 在线自动更新</div>
   </div>
 </body>
 </html>
